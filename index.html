@@ -75,20 +75,46 @@ section.block { padding-block: 96px; border-bottom: 1px solid var(--line); }
 .fig cite { display: block; margin-top: 10px; font-style: normal; font-size: 12.5px; color: var(--muted); }
 
 /* ---------- Liseuse ---------- */
-.reader { background: var(--soft); border-radius: 6px; padding: 32px 24px 24px; }
-.spread { display: flex; justify-content: center; gap: 0; min-height: 200px; }
-.spread img { width: min(46%, 430px); height: auto; aspect-ratio: 765 / 1074; background: var(--line); box-shadow: 0 18px 40px var(--shadow); }
-.spread.single img { width: min(70%, 430px); }
-.spread img:first-child:not(:only-child) { border-radius: 3px 0 0 3px; }
-.spread img:last-child:not(:only-child) { border-radius: 0 3px 3px 0; }
-.controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 22px; }
+.reader { background: var(--soft); border-radius: 6px; padding: 18px 24px 22px; }
+.rd-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.rd-tools { display: flex; gap: 8px; }
+.tool { font: 650 14px var(--text); padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--wine); background: none; color: var(--wine); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tool svg { width: 16px; height: 16px; }
+.tool.solid { background: var(--wine); color: var(--paper); }
+.stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 240px; }
+.book-box { position: relative; }
+.book-box .pg { background: #fff; overflow: hidden; }
+.book-box .pg img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.book-box .pg.--left, .book-box .pg.--right { box-shadow: 0 18px 40px var(--shadow); }
+.book-box .pg::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.book-box .pg.--left::after { background: linear-gradient(to left, rgba(0,0,0,.16), rgba(0,0,0,0) 7%); }
+.book-box .pg.--right::after { background: linear-gradient(to right, rgba(0,0,0,.16), rgba(0,0,0,0) 7%); }
+.controls { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 18px; }
 .round { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--wine); background: none; color: var(--wine); font-size: 20px; cursor: pointer; display: grid; place-items: center; }
 .round:disabled { opacity: .3; cursor: default; }
 .count { font-family: var(--display); font-size: 17px; min-width: 14ch; text-align: center; font-variant-numeric: tabular-nums; }
-.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 18px 2px 6px; scrollbar-width: thin; }
+.rd-hint { margin-top: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px 6px; scrollbar-width: thin; }
 .thumbs button { flex: none; width: 54px; padding: 0; border: 2px solid transparent; border-radius: 2px; background: none; cursor: pointer; opacity: .62; }
 .thumbs button[aria-current="true"] { border-color: var(--wine); opacity: 1; }
 .thumbs img { width: 100%; aspect-ratio: 765 / 1074; object-fit: cover; }
+/* Plein écran : fond sombre, la revue prend toute la place */
+body.reading { overflow: hidden; }
+.reader.is-full { position: fixed; inset: 0; z-index: 1000; border-radius: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: #1B1214; color: #F3E7E3; --wine: #EBB9AE; --muted: #B5A19C; --paper: #1B1214; --shadow: rgba(0,0,0,.55); }
+.reader.is-full .rd-bar { margin-bottom: 8px; }
+.reader.is-full .stage { flex: 1; min-height: 0; }
+.reader.is-full .thumbs, .reader.is-full .rd-hint { display: none; }
+.reader.is-full .controls { margin-top: 8px; }
+/* Zoom : une page en grand, on fait défiler et on agrandit */
+.zoom { position: fixed; inset: 0; z-index: 1100; background: #1B1214; color: #F3E7E3; display: flex; flex-direction: column; --wine: #EBB9AE; --paper: #1B1214; }
+.zoom[hidden] { display: none; }
+.zoom .rd-bar { padding: max(10px, env(safe-area-inset-top)) 12px 10px; margin: 0; border-bottom: 1px solid #3D2A2E; }
+.zoom .scroller { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 14px 0 40px; }
+.zoom .sheet { max-width: none; height: auto; margin: 0 auto 14px; display: block; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.zoom .rd-bar { flex-wrap: nowrap; }
+.zoom .count { min-width: 0; font-size: 15px; white-space: nowrap; }
+.zoom .lvl { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; font-size: 14px; }
 .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; font-size: 15px; color: var(--muted); }
 .facts span b { color: var(--ink); font-weight: 650; }
 
@@ -156,10 +182,9 @@ footer .wrap { padding-block: 26px; display: flex; flex-wrap: wrap; justify-cont
   .covers { width: min(78%, 330px); margin-top: 8px; }
   .figures, .toc, .pledges { grid-template-columns: minmax(0, 1fr); }
   section.block { padding-block: 68px; }
-  .spread img { width: min(48%, 320px); }
-  .reader { padding: 20px 12px 16px; }
+  .reader { padding: 16px 10px 16px; }
 }
-@media (max-width: 520px) { .spread img, .spread.single img { width: min(86%, 360px); } }
+@media (max-width: 520px) { .tool { padding: 9px 12px; font-size: 13px; } .tool .t-long { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
 </style>
@@ -211,14 +236,33 @@ html { scroll-behavior: smooth; }
   <section class="block" id="lire">
     <div class="wrap">
       <div class="head"><div><span class="label">Le numéro 01</span><h2>Feuilletez-le.</h2></div><span class="folio">44 pages · décembre 2026</span></div>
-      <div class="reader">
-        <div class="spread" id="spread" aria-live="polite"></div>
+      <div class="reader" id="reader">
+        <div class="rd-bar">
+          <span class="count" id="count" aria-live="polite"></span>
+          <div class="rd-tools">
+            <button class="tool" id="zoomBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg><span>Zoom</span></button>
+            <button class="tool solid" id="fullBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fullTxt">Plein écran</span></button>
+          </div>
+        </div>
+        <div class="stage" id="stage"></div>
         <div class="controls">
-          <button class="round" id="prev" type="button" aria-label="Pages précédentes">←</button>
-          <span class="count" id="count"></span>
-          <button class="round" id="next" type="button" aria-label="Pages suivantes">→</button>
+          <button class="round" id="prev" type="button" aria-label="Page précédente">←</button>
+          <button class="round" id="next" type="button" aria-label="Page suivante">→</button>
         </div>
         <div class="thumbs" id="thumbs" aria-label="Aller à une page"></div>
+        <p class="rd-hint">Tournez les pages en glissant le coin, avec les flèches ou au clavier. Double-cliquez sur une page pour la lire en grand.</p>
+        <div class="zoom" id="zoomLayer" hidden role="dialog" aria-modal="true" aria-label="Page en grand">
+          <div class="rd-bar">
+            <span class="count" id="zCount"></span>
+            <div class="rd-tools">
+              <button class="tool" id="zOut" type="button" aria-label="Réduire">−</button>
+              <span class="lvl" id="zLvl"></span>
+              <button class="tool" id="zIn" type="button" aria-label="Agrandir">+</button>
+              <button class="tool solid" id="zClose" type="button">Fermer</button>
+            </div>
+          </div>
+          <div class="scroller" id="zScroll"></div>
+        </div>
       </div>
       <div class="facts">
         <span><b>12 rubriques</b> de 2 à 4 pages</span>
@@ -332,51 +376,135 @@ html { scroll-behavior: smooth; }
 </section>
 <footer><div class="wrap"><span>CERCAN · Magazine trimestriel gratuit et indépendant</span><a href="https://curie.fr/faire-un-don" target="_blank" rel="noopener" style="color: inherit">Faire un don à l'Institut Curie</a><span>Numéro 01, décembre 2026</span></div></footer>
 
+<script src="vendor/page-flip.browser.js"></script>
 <script>
 (() => {
-  const N = 44;
-  const src = n => `pages/p-${String(n).padStart(2, '0')}.jpg`;
-  // Doubles pages comme dans la revue imprimée : 1 seule, puis 2-3, 4-5… 44 seule.
-  const spreads = [[1]];
-  for (let p = 2; p < N; p += 2) spreads.push([p, p + 1]);
-  spreads.push([N]);
-  const narrow = matchMedia('(max-width: 520px)');
-  let views = [], i = 0;
-  const build = () => { views = narrow.matches ? Array.from({ length: N }, (_, k) => [k + 1]) : spreads; };
-  const spreadEl = document.getElementById('spread'), countEl = document.getElementById('count');
-  const prev = document.getElementById('prev'), next = document.getElementById('next'), thumbs = document.getElementById('thumbs');
+  const N = 44, RATIO = 2527 / 1800; // hauteur / largeur d'une page
+  const thumb = n => `pages/p-${String(n).padStart(2, '0')}.jpg`;
+  const big = (n, hd) => `pages/${hd ? 'hd' : 'md'}/p-${String(n).padStart(2, '0')}.jpg`;
+  const $ = id => document.getElementById(id);
+  const reader = $('reader'), stage = $('stage'), countEl = $('count'), prev = $('prev'), next = $('next'), thumbs = $('thumbs');
+  let pf = null, cur = 0, hd = false, portrait = false;
 
   for (let n = 1; n <= N; n++) {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.page = n; b.setAttribute('aria-label', 'Page ' + n);
-    const im = new Image(); im.src = src(n); im.alt = ''; im.loading = 'lazy';
+    const im = new Image(); im.src = thumb(n); im.alt = ''; im.loading = 'lazy';
     b.append(im); b.addEventListener('click', () => go(n)); thumbs.append(b);
   }
-  function render() {
-    const v = views[i];
-    spreadEl.replaceChildren(...v.map(n => { const im = new Image(); im.src = src(n); im.alt = 'CERCAN n° 01, page ' + n; return im; }));
-    spreadEl.classList.toggle('single', v.length === 1);
-    countEl.textContent = v.length === 1 ? (v[0] === 1 ? 'Couverture' : v[0] === N ? 'Quatrième de couverture' : 'Page ' + v[0]) : `Pages ${v[0]} et ${v[1]}`;
-    prev.disabled = i === 0; next.disabled = i === views.length - 1;
-    thumbs.querySelectorAll('button').forEach(b => {
-      const on = v.includes(+b.dataset.page);
-      b.setAttribute('aria-current', on);
-      if (on && b.dataset.page == v[0]) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    });
-    // précharge la vue suivante
-    (views[i + 1] || []).forEach(n => { new Image().src = src(n); });
+  // Pages visibles (index 0 à 43) pour l'index courant
+  function shown(i) {
+    if (portrait || i === 0 || i === N - 1) return [i];
+    const l = i % 2 ? i : i - 1; return [l, l + 1];
   }
-  function go(page) { i = Math.max(0, views.findIndex(v => v.includes(page))); render(); }
-  prev.addEventListener('click', () => { if (i > 0) { i--; render(); } });
-  next.addEventListener('click', () => { if (i < views.length - 1) { i++; render(); } });
+  const preload = i => { for (let k = i - 2; k <= i + 3; k++) if (k >= 0 && k < N) new Image().src = big(k + 1, hd); };
+  function label(v) {
+    if (v.length === 2) return `Pages ${v[0] + 1} et ${v[1] + 1}`;
+    return v[0] === 0 ? 'Couverture' : v[0] === N - 1 ? 'Quatrième de couverture' : `Page ${v[0] + 1} sur ${N}`;
+  }
+  function update(i) {
+    cur = i; const v = shown(i);
+    countEl.textContent = label(v);
+    prev.disabled = i === 0; next.disabled = v[v.length - 1] === N - 1;
+    thumbs.querySelectorAll('button').forEach(b => {
+      const on = v.includes(b.dataset.page - 1);
+      b.setAttribute('aria-current', on);
+      if (on && b.dataset.page - 1 === v[0] && !reader.classList.contains('is-full')) {
+        const t = thumbs, x = b.offsetLeft - t.clientWidth / 2 + b.clientWidth / 2;
+        t.scrollTo({ left: x, behavior: 'smooth' });
+      }
+    });
+    preload(i);
+  }
+  // Construit (ou reconstruit) le livre à la taille de l'espace disponible
+  function build() {
+    const full = reader.classList.contains('is-full');
+    const W = stage.clientWidth;
+    const H = full ? stage.clientHeight : Math.min(innerHeight * 0.8, 820);
+    portrait = W < 640 || (full && W / H < 1.15);
+    let pw = portrait ? Math.min(W, H / RATIO) : Math.min(W / 2, H / RATIO);
+    pw = Math.max(120, Math.floor(pw)); const ph = Math.floor(pw * RATIO);
+    hd = pw * (devicePixelRatio || 1) > 1150;
+    if (pf) { try { pf.destroy(); } catch (e) {} pf = null; }
+    stage.replaceChildren();
+    const box = document.createElement('div'); box.className = 'book-box';
+    box.style.width = (portrait ? pw : pw * 2) + 'px'; box.style.height = ph + 'px';
+    const pages = [];
+    for (let n = 1; n <= N; n++) {
+      const d = document.createElement('div'); d.className = 'pg';
+      if (n === 1 || n === N) d.dataset.density = 'hard';
+      const im = new Image(); im.alt = 'CERCAN n° 01, page ' + n; im.loading = 'lazy'; im.decoding = 'async';
+      im.src = big(n, hd); d.append(im); pages.push(d); box.append(d);
+    }
+    stage.append(box);
+    pf = new St.PageFlip(box, { width: pw, height: ph, size: 'fixed', autoSize: false, showCover: true, usePortrait: true,
+      maxShadowOpacity: .45, flippingTime: 700, mobileScrollSupport: !full, disableFlipByClick: true, startPage: cur });
+    pf.on('flip', e => update(e.data));
+    pf.loadFromHTML(pages);
+    update(pf.getCurrentPageIndex());
+  }
+  function go(page) { if (!pf) return; const i = page - 1; if (shown(cur).includes(i)) return; Math.abs(i - cur) <= 2 ? pf.flip(i) : (pf.turnToPage(i), update(i)); }
+  prev.addEventListener('click', () => pf && pf.flipPrev());
+  next.addEventListener('click', () => pf && pf.flipNext());
+
+  // Plein écran : mode « liseuse » partout, plus l'API plein écran du navigateur quand elle existe (pas sur iPhone)
+  const fullBtn = $('fullBtn'), fullTxt = $('fullTxt');
+  function setFull(on) {
+    if (reader.classList.contains('is-full') === on) return;
+    reader.classList.toggle('is-full', on); document.body.classList.toggle('reading', on);
+    fullTxt.textContent = on ? 'Quitter' : 'Plein écran';
+    if (on && reader.requestFullscreen && !document.fullscreenElement) reader.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    requestAnimationFrame(build);
+  }
+  fullBtn.addEventListener('click', () => setFull(!reader.classList.contains('is-full')));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setFull(false); else build(); });
+
+  // Zoom : la page (ou la double page) en haute définition, à faire défiler
+  const zl = $('zoomLayer'), zs = $('zScroll'), zLvl = $('zLvl'); const LV = [1, 1.5, 2, 2.6]; let z = 0, zPages = [];
+  function zDraw() {
+    const base = Math.min(zs.clientWidth - 24, 1000);
+    zs.querySelectorAll('img').forEach(im => { im.style.width = Math.round(base * LV[z]) + 'px'; });
+    zLvl.textContent = Math.round(LV[z] * 100) + ' %';
+  }
+  function openZoom(only) {
+    zPages = only != null ? [only] : shown(cur);
+    $('zCount').textContent = label(zPages);
+    zs.replaceChildren(...zPages.map(i => { const im = new Image(); im.className = 'sheet'; im.src = big(i + 1, true); im.alt = 'CERCAN n° 01, page ' + (i + 1); return im; }));
+    z = 0; zl.hidden = false; document.body.classList.add('reading'); zDraw(); zs.scrollTo(0, 0); $('zClose').focus();
+  }
+  function closeZoom() { zl.hidden = true; if (!reader.classList.contains('is-full')) document.body.classList.remove('reading'); }
+  $('zoomBtn').addEventListener('click', () => openZoom());
+  $('zClose').addEventListener('click', closeZoom);
+  $('zIn').addEventListener('click', () => { if (z < LV.length - 1) { z++; zDraw(); } });
+  $('zOut').addEventListener('click', () => { if (z > 0) { z--; zDraw(); } });
+  stage.addEventListener('dblclick', e => {
+    const box = stage.querySelector('.book-box'); if (!box) return;
+    const v = shown(cur), r = box.getBoundingClientRect();
+    openZoom(v.length === 2 ? v[e.clientX < r.left + r.width / 2 ? 0 : 1] : v[0]);
+  });
+
   document.addEventListener('keydown', e => {
-    const r = document.getElementById('lire').getBoundingClientRect();
-    if (r.top > innerHeight || r.bottom < 0) return;
+    if (!zl.hidden) { if (e.key === 'Escape') closeZoom(); if (e.key === '+') $('zIn').click(); if (e.key === '-') $('zOut').click(); return; }
+    const full = reader.classList.contains('is-full');
+    if (e.key === 'Escape' && full) { setFull(false); return; }
+    const r = $('lire').getBoundingClientRect();
+    if (!full && (r.top > innerHeight || r.bottom < 0)) return;
     if (e.key === 'ArrowRight') next.click();
     if (e.key === 'ArrowLeft') prev.click();
   });
-  narrow.addEventListener('change', () => { const p = views[i][0]; build(); go(p); });
-  build(); render();
+  let rt, lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const full = reader.classList.contains('is-full');
+      // sur téléphone, la barre d'adresse change la hauteur en défilant : on ne reconstruit que si la largeur change (hors plein écran)
+      if (!full && innerWidth === lastW) return;
+      if (full && innerWidth === lastW && Math.abs(innerHeight - lastH) < 40) return;
+      lastW = innerWidth; lastH = innerHeight; build(); if (!zl.hidden) zDraw();
+    }, 180);
+  });
+  build();
 
   // Sommaire réel du numéro (pages de la revue imprimée)
   const toc = [
