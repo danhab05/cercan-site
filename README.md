@@ -1,4 +1,3 @@
-# CERCAN, site du magazine
+# CERCAN
 
-Site statique (nginx). Source : /root/samuel/site/index.html, version autonome fabriquée par `python3 /root/samuel/build/make_web.py` puis copiée ici.
-Déployé par Coolify sur cercan.fr. Une copie est aussi sur l'hébergement OVH de cercan.org (SFTP).
+Site du magazine CERCAN, n° 01 (décembre 2026). Site statique publié avec GitHub Pages sur https://cercan.fr.
