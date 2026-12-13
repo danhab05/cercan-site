@@ -285,12 +285,12 @@ html { scroll-behavior: smooth; }
       <div class="head"><div><span class="label">Comment nous travaillons</span><h2>Ce à quoi nous nous engageons.</h2></div><span class="folio">Ours, p. 2</span></div>
       <div class="pledges">
         <div class="pledge"><h3>Des sources que chacun peut vérifier</h3><p>Les chiffres, les droits et les dates viennent d'organismes publics ou de publications reconnues, cités en bas de chaque page. Si on ne peut pas vérifier une information, on ne la publie pas.</p></div>
-        <div class="pledge"><h3>Une rédaction spécialisée</h3><p>100 % du contenu de CERCAN est produit par une rédaction spécialisée : des journalistes santé, des experts médicaux, des chercheurs et des psychologues.</p></div>
-        <div class="pledge"><h3>Un contenu relu</h3><p>Notre contenu est relu par un collège de spécialistes. Il ne remplace jamais l'avis de votre équipe soignante.</p></div>
-        <div class="pledge"><h3>Un média indépendant</h3><p>Un média indépendant au modèle économique éthique. Aucun partenaire ne choisit les sujets, ne relit les articles ni ne valide leur contenu.</p></div>
+        <div class="pledge"><h3>Une rédaction spécialisée</h3><p>Le contenu de CERCAN est produit à 100 % par notre rédaction spécialisée : des journalistes santé, des experts médicaux, des chercheurs et des psychologues.</p></div>
+        <div class="pledge"><h3>Un contenu relu</h3><p>Notre contenu est relu par un collège de spécialistes. Ce qui touche à la recherche scientifique, ou à un institut cité dans nos pages, est soumis à la relecture de cet institut. Rien ne remplace l'avis de votre équipe soignante.</p></div>
+        <div class="pledge"><h3>Un média indépendant</h3><p>Un média indépendant au modèle économique éthique. Aucun partenaire ne choisit les sujets.</p></div>
         <div class="pledge"><h3>Rien à vendre</h3><p>Le magazine est gratuit. Il ne fait la promotion d'aucun produit ni d'aucun traitement, et ne vend aucune donnée personnelle.</p></div>
         <div class="gift">
-          <div><span class="label">Vos dons</span><h3>CERCAN met gracieusement cet espace à la disposition de l'Institut Curie pour ses appels aux dons.</h3><p>Chaque don est versé directement à l'Institut Curie, sur sa page officielle.</p></div>
+          <div><span class="label">Vos dons</span><h3>CERCAN met gracieusement des espaces pour des appels de fonds à la disposition de l'Institut Curie ou de tout autre institut spécialisé contre le cancer.</h3><p>Chaque don est versé directement à l'institut, sur sa page officielle.</p></div>
           <a class="btn" href="https://curie.fr/faire-un-don" target="_blank" rel="noopener">Faire un don</a>
         </div>
       </div>
@@ -380,8 +380,9 @@ html { scroll-behavior: smooth; }
 <script>
 (() => {
   const N = 44, RATIO = 2527 / 1800; // hauteur / largeur d'une page
-  const thumb = n => `pages/p-${String(n).padStart(2, '0')}.jpg`;
-  const big = (n, hd) => `pages/${hd ? 'hd' : 'md'}/p-${String(n).padStart(2, '0')}.jpg`;
+  const PV = '?v=20261213'; // à changer quand les pages sont refaites (cache 7 jours)
+  const thumb = n => `pages/p-${String(n).padStart(2, '0')}.jpg${PV}`;
+  const big = (n, hd) => `pages/${hd ? 'hd' : 'md'}/p-${String(n).padStart(2, '0')}.jpg${PV}`;
   const $ = id => document.getElementById(id);
   const reader = $('reader'), stage = $('stage'), countEl = $('count'), prev = $('prev'), next = $('next'), thumbs = $('thumbs');
   let pf = null, cur = 0, hd = false, portrait = false;
