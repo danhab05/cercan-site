@@ -134,6 +134,7 @@ body.reading { overflow: hidden; }
 .pledge { padding: 26px 0; border-top: 1px solid var(--line); }
 .pledge h3 { font-size: 23px; margin-bottom: 8px; }
 .pledge p { color: var(--ink); max-width: 52ch; }
+.inst-dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: #0089A7; vertical-align: -.08em; }
 .gift { grid-column: 1 / -1; margin-top: 28px; background: var(--wine-deep); color: var(--on-wine); border-radius: 6px; padding: 34px 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
 .gift h3 { font-size: clamp(24px, 2.6vw, 32px); }
 .gift p { margin-top: 8px; color: color-mix(in srgb, var(--on-wine) 85%, transparent); max-width: 56ch; }
@@ -290,13 +291,14 @@ html { scroll-behavior: smooth; }
     <div class="wrap">
       <div class="head"><div><span class="label">Comment nous travaillons</span><h2>Ce à quoi nous nous engageons.</h2></div><span class="folio">Ours, p. 2</span></div>
       <div class="pledges">
+        <div class="pledge"><h3>Qui fait quoi ?</h3><p>L'Institut Curie ou toute autre institution sera partenaire du magazine CERCAN pour la partie scientifique et l'expertise médicale, sur des pages répondant à un code couleur dédié au partenaire institutionnel <span class="inst-dot" aria-hidden="true"></span>, ainsi que sur le site web. Le magazine CERCAN s'engage à prendre financièrement en charge la totalité de la fabrication et de l'impression du magazine.</p></div>
+        <div class="pledge"><h3>Un contenu relu</h3><p>Notre contenu est relu par un collège de spécialistes. L'Institut Curie, ou toute autre institution, a le droit de relire et de valider nos contenus. Rien ne remplace l'avis de votre équipe soignante.</p></div>
+        <div class="pledge"><h3>Un média indépendant</h3><p>Un média indépendant au modèle économique éthique. Aucun partenaire ne pourra influencer notre ligne éditoriale. Aucune contribution financière ne sera demandée à l'Institut Curie ou à toute autre institution pour l'édition du magazine CERCAN ou pour son site web.</p></div>
+        <div class="pledge"><h3>Nos témoignages</h3><p>Chaque personne interviewée donne son accord écrit, relit ses propos et peut demander l'anonymat.</p></div>
+        <div class="pledge"><h3>Notre diffusion</h3><p>La diffusion papier du magazine sera assurée par notre partenaire institutionnel sur les sites dédiés.</p></div>
         <div class="pledge"><h3>Des sources que chacun peut vérifier</h3><p>Les chiffres, les droits et les dates viennent d'organismes publics ou de publications reconnues, cités en bas de chaque page. Si on ne peut pas vérifier une information, on ne la publie pas.</p></div>
         <div class="pledge"><h3>Une rédaction spécialisée</h3><p>Le contenu de CERCAN est produit à 100 % par notre rédaction spécialisée : des journalistes santé, des experts médicaux, des chercheurs, des psychologues, etc.</p></div>
-        <div class="pledge"><h3>Un contenu relu</h3><p>Notre contenu est relu par un collège de spécialistes. L'Institut Curie, ou toute autre institution, a le droit de relire et de valider nos contenus. Cette mention figure en haut de chaque page du magazine où l'institution est citée. Rien ne remplace l'avis de votre équipe soignante.</p></div>
-        <div class="pledge"><h3>Un média indépendant</h3><p>Un média indépendant au modèle économique éthique. Aucun partenaire ne pourra influencer notre ligne éditoriale. Aucune contribution financière ne sera demandée à l'Institut Curie ou à toute autre institution pour l'édition du magazine CERCAN ou pour son site web.</p></div>
-        <div class="pledge"><h3>Qui fait quoi ?</h3><p>L'Institut Curie ou tout autre institut est partenaire du magazine CERCAN pour la partie scientifique et l'expertise médicale, sur des pages balisées en haut à gauche « Institut Curie ou tout autre institut ». Le magazine CERCAN s'engage à prendre financièrement en charge la totalité de la fabrication et de l'impression du magazine.</p></div>
         <div class="pledge"><h3>Éthique de CERCAN</h3><p>Le magazine est gratuit. Il ne fait la promotion d'aucun produit ni d'aucun traitement, et ne vend aucune donnée personnelle.</p></div>
-        <div class="pledge"><h3>Notre diffusion</h3><p>Le nombre d'exemplaires du magazine CERCAN reste à définir en accord avec l'Institut Curie ou toute autre institution. La diffusion papier sera assurée par ce partenaire, et le magazine sera aussi sur son site dédié.</p></div>
         <div class="gift">
           <div><span class="label">Vos dons</span><h3>CERCAN met gracieusement des pages publicitaires à la disposition de l'Institut Curie ou de toute autre institution.</h3><p>Chaque don est versé directement à l'institution, sur sa page officielle. Ces pages offertes gracieusement donnent à l'institution une grande visibilité auprès de tous nos publics : patients, proches, soignants, chercheurs.</p></div>
           <a class="btn" href="https://curie.fr/faire-un-don" target="_blank" rel="noopener">Faire un don</a>
@@ -401,7 +403,7 @@ html { scroll-behavior: smooth; }
 <script>
 (() => {
   const N = 44, RATIO = 2527 / 1800; // hauteur / largeur d'une page
-  const PV = '?v=20261214d'; // à changer quand les pages sont refaites (cache 7 jours)
+  const PV = '?v=20261214e'; // à changer quand les pages sont refaites (cache 7 jours)
   const thumb = n => `pages/p-${String(n).padStart(2, '0')}.jpg${PV}`;
   const big = (n, hd) => `pages/${hd ? 'hd' : 'md'}/p-${String(n).padStart(2, '0')}.jpg${PV}`;
   const $ = id => document.getElementById(id);
